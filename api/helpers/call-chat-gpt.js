@@ -49,7 +49,6 @@ module.exports = {
         "temperature": inputs.temperature
       });
 
-      console.log(resp);
       return exits.success(resp.choices);
   	}catch(e){
   		console.log(e);

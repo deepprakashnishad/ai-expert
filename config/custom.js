@@ -20,5 +20,7 @@ module.exports.custom = {
   // …
 
 
-  OPEN_API_KEY: "***REMOVED***"
+  OPEN_API_KEY: "***REMOVED***",
+
+  BARD_API_KEY: "***REMOVED***"
 };
