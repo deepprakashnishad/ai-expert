@@ -22,5 +22,7 @@ module.exports.custom = {
 
   OPEN_API_KEY: "***REMOVED***",
 
-  BARD_API_KEY: "***REMOVED***"
+  BARD_API_KEY: "***REMOVED***",
+
+  ROCKET_CHAT_MSG_HOOK: "http://localhost:3000/hooks/65fc43a1f74ef92b93461bcf/cH6yWL2o4ue8jr435J4wJQPoDHnLdc5YyTSJwtoZjctJPhPY"
 };
