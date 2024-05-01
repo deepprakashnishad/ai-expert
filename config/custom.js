@@ -20,9 +20,22 @@ module.exports.custom = {
   // …
 
 
-  OPEN_API_KEY: "***REMOVED***",
+  OPEN_API_KEY: "***REMOVED***",//"***REMOVED***",
 
   BARD_API_KEY: "***REMOVED***",
 
-  ROCKET_CHAT_MSG_HOOK: "http://localhost:3000/hooks/65fc43a1f74ef92b93461bcf/cH6yWL2o4ue8jr435J4wJQPoDHnLdc5YyTSJwtoZjctJPhPY"
+  ROCKET_CHAT: {
+
+    USERNAME: "deepnishad",
+
+    PASSWORD: 'nsNbtK7"wV5GPs]',
+
+    BASE_URL: "http://localhost:3000",
+
+    AUTH_URL: "/api/v1/login",
+    
+    MSG_HOOK: "/hooks/65fce148b3ca20e5728e4720/BjFvbpJRwPsQPknkbfKAgSckrEJJDbuxgMe6x8C5wR9ZC87q",
+
+    SEND_MSG: "/api/v1/chat.sendMessage",
+  }
 };
