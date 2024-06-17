@@ -38,6 +38,10 @@ module.exports = {
     },
     metadata: {
       type: "json"
+    },
+    data_key:{
+      type: "string",
+      defaultsTo: "pageContent"
     }
   },
 

@@ -24,6 +24,10 @@ module.exports.custom = {
 
   BARD_API_KEY: "***REMOVED***",
 
+  PINECONE_API_KEY: "***REMOVED***",
+
+  RAGDOC: "55Ggb3N3rYT4GdUb370qJmH1Nlfm_o169Udjjjl6ESSZRn1tW4hUzg",
+
   ROCKET_CHAT: {
 
     USERNAME: "deepnishad",
