@@ -1,11 +1,11 @@
 :root {
     --border-rad-lg: 15px;
-    --medium-light-text: #586e88;
+    --medium-light-text: #2b5383;
     --light-text: #fcfcfc;
 }
 
 *, *::before, *::after {
-    box-sizing: border-box;  
+    box-sizing: border-box;
 }
 
 html, body {
@@ -14,7 +14,7 @@ html, body {
     font-family: 'Inter', sans-serif;
 }
 
-main {    
+main {
     background-color: transparent;
     padding: 0px 16px 16px 0px;
     height: 100vh;
@@ -25,14 +25,37 @@ main {
 
 /* chatbot elements */
 
+div.agent-face {
+    margin-top: -52px !important;
+    z-index: 999;
+    /* left:initial !important;*/
+}
+
+@media only screen and (min-device-width: 667px) {
+    div.half {
+
+        margin: auto;
+        width: 80px;
+        height: 80px;
+        background-color: #fff;
+        border-radius: 60px;
+        align-content: center;
+
+        box-shadow: 1px 4px 20px rgba(22, 20, 19, 0.6);
+        -webkit-box-shadow: 1px 4px 20px rgba(22, 20, 19, 0.6);
+        -moz-box-shadow: 1px 4px 20px rgba(22, 20, 19, 0.6);
+    }
+}
+
 .chatbot-container {
-    background-color: #a81a7b;
+    background-color: #16202C;
     width: 360px;
-    min-height: 380px;
-    border-radius: var(--border-rad-lg);
+    min-height:450px;
+   
+    border: 1px solid;
+    /* border-radius: var(--border-rad-lg); */
     display: flex;
     flex-direction: column;
-    padding: 1em;  
 }
 
 .chatbot-container > * {
@@ -45,33 +68,26 @@ main {
     grid-area: supportId;
     align-self: right;
     cursor: pointer;
+    position: absolute;
+    top: 10px; /* Adjust top position as needed */
+    right: 10px; /* Adjust right position as needed */
+    z-index: 1000; /* Ensure it's above other elements */
 }
-
-.chatbot-header h1 {
-    font-size: 15px;
-
-    text-align: center;
-    /* Centering text */
-}
-
-.chatbot-header h2 {
-    font-size: 14px;
-
-    text-align: center;
-    /* Centering text */
-}
-
 
 .chatbot-header {
     display: flex!important;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    background-color: #770c77;
     /*display: grid;
     grid-template-areas: 'logo . .' 
                         'logo title supportId'
                         'logo subtitle .';*/
+}
+
+.center{
+    align-self: center;
+    align-content: center;
 }
 
 .chatbot-header > * {
@@ -90,10 +106,22 @@ main {
 }
 
 .chatbot-conversation-container {
-    max-height: 250px;
+    max-height: 149px;
     min-height: 250px;
-    overflow-y: scroll;
+    overflow-y: auto;
+
+   
+
+    
+   
     margin: 1em 0;
+  
+    p{
+        /* color: white; */
+        color: black;
+    }
+
+    
 }
 
 /* stop ugly scroll bar on some browsers */
@@ -105,13 +133,63 @@ main {
     display: none;
 }
 
+/* ///// */
+
+.chatbot-conversation-container {
+    scrollbar-width: none; /* Firefox */
+}
+/* Hide default scrollbar for other browsers */
+.chatbot-conversation-container::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+}
+
+/* Custom scrollbar style */
+.chatbot-conversation-container {
+    max-height: 149px;
+    min-height: 350px;
+    overflow-y: auto;
+    margin: 1em 0;
+    padding-right: 10px; /* Ensure space for scrollbar */
+   
+
+    
+    
+}
+
+.chatbot-conversation-container::-webkit-scrollbar-track {
+    background: transparent; /* Track color */
+}
+
+.chatbot-conversation-container::-webkit-scrollbar-thumb {
+    background-color: #4CAF50; /* Thumb color */
+    border-radius: 10px; /* Rounded corners */
+    border: 2px solid #4CAF50; /* Border around thumb */
+}
+
+.chatbot-conversation-container::-webkit-scrollbar-thumb:hover {
+    background-color: #45a049; /* Darker thumb color on hover */
+}
+
+.chatbot-conversation-container::-webkit-scrollbar-corner {
+    background-color: transparent; /* Corner color (if visible) */
+}
+/* ///// */
+
 .speech {
     padding: 1em;
     margin: 1em auto;
     max-width: 260px; 
-    color: var(--light-text);
-    min-width: 100%;
+
+    /* display: inline-block; */
+    /* max-width: 70%;  cccc */
+    /* width:auto; */
+    /* max-width: 80%; */
+    /*color: var(--light-text);*/
+
+    min-width: 100%;    
     border-radius: var(--border-rad-lg); 
+    margin-top: 10px; /* Adjust as needed */
+
 }
 
 .speech:first-child {
@@ -119,19 +197,19 @@ main {
 }
 
 .speech-ai {
-    /*background: #253b4b;*/
-    background-color: #e4e6eb;
-    border-top-left-radius: 0; 
+    background: #253b4b;
+    border-top-left-radius: 0;
+    margin-bottom: 10px;
 }
 
 .speech-human {
-    background: #a55da5;
+    background: #24976f;
     border-top-right-radius: 0; 
+    
 }
 
 .chatbot-input-container {
     display: flex;
-    background-color: #770c77 !important;
 }
 
 input[type="text"], button{
@@ -142,11 +220,12 @@ input[type="text"], button{
 }
 
 input[type="text"] {
-    color: #f7f2f2;
+    color: #fcfcfc;
     width: 100%;
     border-right: 0; 
     border-top-right-radius: 0;
     border-bottom-right-radius: 0;
+    outline: none; /* Remove the default outline */
 }
 
 button {
@@ -157,21 +236,22 @@ button {
 
 /* text */
 
-h1 {
+.header {
     font-size: 15px;
-    color: var(--light-text);
     grid-area: title;
+    font-weight: bold;
 }
 
 h2, p {
-    color: var(--medium-light-text); 
+    /*color: var(--medium-light-text); */
 }
 
-h2 {
+.tagline {
     font-size: 11px;
-    font-weight: 700;
+    /* font-weight: 700; */
     grid-area: subtitle;
     text-transform: uppercase;
+    font-family: 'Times New Roman', Times, serif;
 }
 
 /* The cursor */
@@ -210,4 +290,116 @@ img.send-btn-icon.hidden, img.send-btn-loader.hidden{
     position: absolute;
     bottom: 8px;
     right: 8px;
+}
+
+
+
+/* ccccc */
+
+
+/* Add styles for the form within the chatbot */
+#user-form {
+    padding: 1em;
+    border: 1px solid var(--medium-light-text); /* Border color */
+    border-radius: var(--border-rad-lg); /* Border radius */
+   
+    /* box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2); /* Adjusted box shadow */
+    /* background-color: #16202C; Background color */
+    margin-bottom: 1em; /* Adjust spacing as needed */
+
+}
+
+#user-form label {
+    color: black; /* Label text color */
+    margin-bottom: 0.5em; /* Adjust spacing */
+    display: block; /* Ensure labels are displayed properly */
+}
+
+#user-form input[type="text"],
+#user-form input[type="email"] {
+    background-color: transparent; /* Transparent background */
+    border: 1px solid var(--medium-light-text); /* Border color */
+    border-radius: 15px; /* Border radius */
+    /* padding: 0.5em 1em; Padding inside inputs */
+    padding: 0.3em 0.8em; /* Padding inside inputs */
+    color: black ;/* Text color */
+    width: calc(100% - 2em); /* Full width minus padding */
+    margin-bottom: 0.1em; /* Adjust spacing */
+    outline: none; /* Remove default outline */
+}
+
+#user-form button {
+    background-color: #4CAF50; /* Button background color */
+    color: #fff; /* Button text color */
+    border: none; /* Remove border */
+    padding: 0.5em 1em; /* Padding inside button */
+    border-radius: 15px; /* Border radius */
+    cursor: pointer; /* Pointer cursor */
+    transition: background-color 0.3s ease; /* Smooth transition for background color */
+}
+
+#user-form button:hover {
+    background-color: #45a049; /* Darker background color on hover */
+}
+
+.chatbot-header {
+    position: relative;
+    padding-top: 30px;
+    /* Adjust padding to accommodate the image */
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.image-container {
+    position: absolute;
+    top: -50px;
+    /* Adjust based on how much you want the image to overlap */
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.circular_image {
+    border-radius: 50%;
+    width: 80px;
+    /* Adjust size as needed */
+    height: 80px;
+    /* Adjust size as needed */
+    border: 2px solid white;
+    /* Optional: to add a white border around the image */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    /* Optional: to add a shadow for better visibility */
+}
+
+#user-input {
+    color: black;
+}
+
+.chatbot-container {
+    border: 1px solid #ccc;
+    /* Add a 2px solid border with color #ccc */
+    border-radius: 20px;
+    /* Optional: add border radius */
+
+}
+
+.speech-ai {
+    background-color: #cef7c6;
+    /* Updated background color for AI messages */
+    color: #343434;
+
+    * {
+        color: #343434;
+    }
+}
+
+.speech-human {
+    background: #e1531b;
+    color: white;
+
+    * {
+        color: white;
+    }
+
+    border-top-right-radius: 0;
 }
