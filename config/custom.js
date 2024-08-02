@@ -17,8 +17,9 @@ module.exports.custom = {
   ***************************************************************************/
   // sendgridSecret: '***REMOVED***',
   // stripeSecret: '***REMOVED***',
-  // …
+  //
 
+  baseUrl: "http://localhost:1337",
 
   OPEN_API_KEY: "***REMOVED***",//"***REMOVED***",
 
