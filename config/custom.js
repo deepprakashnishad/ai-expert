@@ -29,20 +29,33 @@ module.exports.custom = {
 
   RAGDOC: "55Ggb3N3rYT4GdUb370qJmH1Nlfm_o169Udjjjl6ESSZRn1tW4hUzg",
 
-  /*SQL_DB:{
-    user: 'postgres',
-    host: 'ecpms.cbsugemiw2rk.us-east-2.rds.amazonaws.com',
-    database: 'ecpms',
+  // SQL_DB:{
+  //   dbType: "mysql",
+  //   user: 'sql12725872',
+  //   host: 'sql12.freesqldatabase.com',
+  //   database: 'sql12725872',
+  //   password: '***REMOVED***',
+  //   port: 3306, // default PostgreSQL port
+  // },
+
+  // SQL_DB:{
+  //   dbType: "postgres",
+  //   user: 'demo',
+  //   host: 'localhost',
+  //   database: 'ecmps',
+  //   password: 'demo',
+  //   port: 5432, // default PostgreSQL port
+  // },
+
+  // postgresql://demo123:GuVym45v3yt2Uss53IwLzyHuU9qd3Y06@dpg-cqu9i4jv2p9s73d3mtdg-a.singapore-postgres.render.com/testdb_2wby
+  SQL_DB:{
+    dbType: "postgres",
+    user: 'demo123',
+    host: 'dpg-cqu9i4jv2p9s73d3mtdg-a.singapore-postgres.render.com',
+    database: 'testdb_2wby',
     password: '***REMOVED***',
     port: 5432, // default PostgreSQL port
-  },*/
-
-  SQL_DB:{
-    user: 'demo',
-    host: 'localhost',
-    database: 'ecmps',
-    password: 'demo',
-    port: 5432, // default PostgreSQL port
+    is_ssl: true
   },
 
   // ODOO: {
@@ -59,6 +72,18 @@ module.exports.custom = {
     db: 'eCPMS',
     username: 'vipin@astratechsystems.com',
     password: '***REMOVED***'
+  },
+
+  SHOPIFY: {
+    shop_name: "6cdc10-40",
+
+    admin_token: "***REMOVED***",
+
+    store_token: "***REMOVED***",
+
+    api_key: "***REMOVED***",
+
+    api_secret_key: "***REMOVED***"
   },
 
   ROCKET_CHAT: {
