@@ -51,6 +51,6 @@ module.exports.datastores = {
     adapter: 'sails-mongo',
     url: 'mongodb://localhost:27017/openai',
     // url: 'mongodb+srv://vipinrama:***REMOVED***@cluster0.7zyyod3.mongodb.net/openai?retryWrites=true&w=majority'
-    // url: 'mongodb+srv://deepprakashnishad:***REMOVED***@clustermum.q6xzhsn.mongodb.net/openai?retryWrites=true&w=majority'
+    url: 'mongodb+srv://vipin_testuser:***REMOVED***@cluster0.kyxgx.mongodb.net/testdb?retryWrites=true&w=majority'
   },
 };
