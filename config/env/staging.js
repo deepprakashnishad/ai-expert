@@ -395,6 +395,7 @@ module.exports = {
   *                                                                         *
   ***************************************************************************/
   custom: {
+    ENV: "staging",
     baseUrl: 'http://ec2-3-139-233-68.us-east-2.compute.amazonaws.com:1337',
     internalEmailAddress: 'support@example.com',
 
@@ -423,19 +424,6 @@ module.exports = {
       username: 'vipin@astratechsystems.com',
       password: '***REMOVED***'
     },
-    
-    SHOPIFY: {
-      shop_name: "6cdc10-40",
-
-      admin_token: "***REMOVED***",
-
-      store_token: "***REMOVED***",
-
-      api_key: "***REMOVED***",
-
-      api_secret_key: "***REMOVED***"
-    },
-
     // sendgridSecret: '***REMOVED***',
     // stripeSecret: '***REMOVED***',
     //--------------------------------------------------------------------------
