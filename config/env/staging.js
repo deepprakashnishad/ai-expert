@@ -419,10 +419,11 @@ module.exports = {
 
     ODOO: {
       https: true,
-      host: 'odoo-164786-0.cloudclusters.net',
-      db: 'eCPMS',
+      host: 'odoo-171419-0.cloudclusters.net',
+      db: 'admin',
       username: 'vipin@astratechsystems.com',
-      password: '***REMOVED***'
+      password: '***REMOVED***',
+      url: 'https://odoo-171419-0.cloudclusters.net'
     },
     // sendgridSecret: '***REMOVED***',
     // stripeSecret: '***REMOVED***',
