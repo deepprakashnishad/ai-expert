@@ -8,6 +8,8 @@
  * https://sailsjs.com/anatomy/config/routes-js
  */
 
+const { policies } = require("./policies");
+
 module.exports.routes = {
 
   /***************************************************************************
@@ -22,6 +24,20 @@ module.exports.routes = {
   '/': { view: 'pages/homepage' },
   '/dashboard': { view: 'pages/dashboard' },
 
+  'POST /UserLogin': {controller: "UserLogin", action:"signup"},
+  'POST /UserLogin/createUserOnBehalf': {controller: "UserLogin", action:"createUserOnBehalf"},
+  
+  'DELETE /UserLogin/:personId': {controller: "UserLogin", action:"delete"},
+  'PUT /UserLogin': {controller: "UserLogin", action:"update"},
+  'PUT /UserLogin/resetUserPasswordByAdmin': {controller: "UserLogin", action:"resetUserPasswordByAdmin"},
+  'POST /UserLogin/login': {
+      controller: "UserLogin", 
+      action:"login"
+  },
+  'POST /UserLogin/resetPassword': {controller: "UserLogin", action:"sendResetPasswordCode"},
+  'POST /UserLogin/requestOTP': {controller: "UserLogin", action:"requestOTP"},
+  'POST /UserLogin/updatePasswordWithResetCode': {controller: "UserLogin", action:"updatePasswordWithResetCode"},
+  'PATCH /UserLogin/updatePasswordWithOldPassword': {controller: "UserLogin", action:"updatePasswordWithOldPassword"},
 
   'POST /ai/textCompletion': { controller: 'ChatGPT', action: "callTextCompletions" },
   'POST /ai/createEmbeddings': { controller: 'ChatGPT', action: "createEmbeddings" },
@@ -83,6 +99,27 @@ module.exports.routes = {
   'GET /auth/google/callback': 'GoogleAuthController.callback',
   'POST /gmail/send-email': 'GoogleAuthController.sendEmail',
 
+  //Admin APIs
+
+  'POST /admin/tenants': { controller: 'AdminTenant', action: "create"},
+  'GET /admin/tenants': { controller: 'AdminTenant', action: "list"},
+  'PATCH /admin/tenants/:id': { controller: 'AdminTenant', action: "update"},
+  'PUT /admin/tenants/:id': { controller: 'AdminTenant', action: "update"},
+  'DELETE /admin/tenants/:id': { controller: 'AdminTenant', action: "delete"},
+  'GET /admin/tenants/:id': { controller: 'AdminTenant', action: "get"},
+  'POST /admin/tenants/:id/features': { controller: 'AdminTenantFeature', action: "update"},
+  'GET /admin/tenants/:id/features': { controller: 'AdminTenantFeature', action: "get"},
+  'GET /admin/tenants/:id/policies/:decisionType': { controller: 'AdminTenantPolicy', action: "get"},
+  'PUT /admin/tenants/:id/policies/:decisionType': { controller: 'AdminTenantPolicy', action: "update"},
+
+  'GET /admin/audit': { controller: 'AdminAuditLog', action: "list"},
+
+  'GET /test/odoo/leads': 'TestOdooController.leads',
+  'GET /intelligence/leads': 'IntelligenceController.analyze',
+  'POST /decisions/invoice/:invoiceId': 'InvoiceDecisionController.decide',
+  'POST /demo/invoice-decision': {controller: 'DemoDecisionController', action: 'invoice'}
+
+
   /***************************************************************************
   *                                                                          *
   * More custom routes here...                                               *
@@ -93,6 +130,4 @@ module.exports.routes = {
   * not match any of those, it is matched against static assets.             *
   *                                                                          *
   ***************************************************************************/
-
-
 };

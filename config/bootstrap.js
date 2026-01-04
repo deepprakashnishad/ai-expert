@@ -137,9 +137,6 @@ async function createIndices(){
 }
 
 module.exports.bootstrap = async function(done) {
-
-  require("dotenv").config();
-
   // Don't forget to trigger `done()` when this bootstrap function's logic is finished.
   // (otherwise your server will never lift, since it's waiting on the bootstrap)
   if (sails.config.seed && hasSeedInfo()) {
@@ -149,8 +146,10 @@ module.exports.bootstrap = async function(done) {
     assignPermissionToRoles();
     assignPermissionToFirstAdmin();
 
-  }else{
-    return done();
   }
-
+  setInterval(
+    () => sails.helpers.runJob('DailyFollowupJob'),
+    24 * 60 * 60 * 1000
+  );
+  return done();
 };

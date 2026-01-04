@@ -9,14 +9,25 @@
  */
 
 module.exports.policies = {
+  InvoiceDecisionController: {
+    decide: 'featureEntitlement'
+  },
+  IntelligenceController: {
+    analyze: 'featureEntitlement'
+  },
+  AdminTenantController: {
+    '*': 'isAdmin'
+  },
 
-  /***************************************************************************
-  *                                                                          *
-  * Default policy for all controllers and actions, unless overridden.       *
-  * (`true` allows public access)                                            *
-  *                                                                          *
-  ***************************************************************************/
+  AdminTenantFeatureController: {
+    '*': 'isAdmin'
+  },
 
-  // '*': true,
+  AdminTenantPolicyController: {
+    '*': 'isAdmin'
+  },
 
+  AdminAuditLogController: {
+    '*': 'isAdmin'
+  }
 };

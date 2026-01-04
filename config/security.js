@@ -30,8 +30,11 @@ module.exports.security = {
 
   cors: {
     allRoutes: true,
-    allowOrigins: '*',
-    allowCredentials: false,
+    allowOrigins: '*', // prefer specific origin in dev; you currently have '*'
+    allowRequestMethods: 'GET, POST, PUT, DELETE, OPTIONS, HEAD, PATCH',
+    // Include authorization so browser preflight allows the Authorization header
+    allowRequestHeaders: 'content-type, authorization, x-requested-with',
+    allowCredentials: false, // keep false unless you want cookie credentials (then must set a specific origin)
   },
 
 

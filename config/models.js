@@ -102,7 +102,8 @@ module.exports.models = {
 
   dataEncryptionKeys: {
     default: 'C9S8qG9iSZtXqI5OkD+9G4iTJ9buwmvR7K+avq0Ien4=',
-    passHashKey: '***REMOVED***'
+    passHashKey: '***REMOVED***',
+    jwtSecretKey: '***REMOVED***'
   },
 
 
