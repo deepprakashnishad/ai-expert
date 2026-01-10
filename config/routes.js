@@ -113,11 +113,17 @@ module.exports.routes = {
   'PUT /admin/tenants/:id/policies/:decisionType': { controller: 'AdminTenantPolicy', action: "update"},
 
   'GET /admin/audit': { controller: 'AdminAuditLog', action: "list"},
+  'GET /admin/audit/:id': { controller: 'AdminAuditLog', action: "get"},
+  'GET /demo/audit': { controller: 'DemoAudit', action: "listDemo"},
 
   'GET /test/odoo/leads': 'TestOdooController.leads',
   'GET /intelligence/leads': 'IntelligenceController.analyze',
+  'POST /intelligence/decision': { controller: 'Intelligence', action: 'process' },
   'POST /decisions/invoice/:invoiceId': 'InvoiceDecisionController.decide',
-  'POST /demo/invoice-decision': {controller: 'DemoDecisionController', action: 'invoice'}
+  'POST /demo/invoice-decision': {controller: 'DemoDecisionController', action: 'invoice'},
+
+  // Webhook registration
+  'POST /v1/webhooks': 'WebhookController.register',
 
 
   /***************************************************************************

@@ -51,7 +51,7 @@ async function createFirstUserLogin(){
   if(await UserLogin.count()==0){
     var person = await Person.findOne({"m": "+917007788122"});
     if(person){
-      let user = await UserLogin.create({"m": "+917007788122", "pass":"admin", "p": person.id, "lt": "Portal"}).fetch();
+      let user = await UserLogin.create({"m": "+917007788122", "e": "admin@email.com", "pass":"admin", "p": person.id, "lt": "Portal"}).fetch();
       sails.log.debug("User seed successfully planted. Following are details: ");
       sails.log.debug("Userid: "+person.mobile);
       sails.log.debug("Person: "+person.id);
@@ -139,6 +139,13 @@ async function createIndices(){
 module.exports.bootstrap = async function(done) {
   // Don't forget to trigger `done()` when this bootstrap function's logic is finished.
   // (otherwise your server will never lift, since it's waiting on the bootstrap)
+  require('dotenv').config();
+
+  setInterval(
+    () => sails.helpers.runJob('DailyFollowupJob'),
+    24 * 60 * 60 * 1000
+  );
+
   if (sails.config.seed && hasSeedInfo()) {
     async.series([doSeed], done);
     createFirstUserLogin();
@@ -147,9 +154,5 @@ module.exports.bootstrap = async function(done) {
     assignPermissionToFirstAdmin();
 
   }
-  setInterval(
-    () => sails.helpers.runJob('DailyFollowupJob'),
-    24 * 60 * 60 * 1000
-  );
   return done();
 };

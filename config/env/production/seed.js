@@ -41,7 +41,7 @@ module.exports = {
 
     Person:[{
         name: 'Administrator',
-        email: 'admin@ournetwork.com',
-        mobile:'+917007788122'
+        e: 'admin@email.com',
+        m:'+917007788122'
     }],
 };
