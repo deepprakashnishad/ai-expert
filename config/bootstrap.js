@@ -136,23 +136,28 @@ async function createIndices(){
   sails.log.debug(("Indices created").grey);
 }
 
-module.exports.bootstrap = async function(done) {
-  // Don't forget to trigger `done()` when this bootstrap function's logic is finished.
-  // (otherwise your server will never lift, since it's waiting on the bootstrap)
+module.exports.bootstrap = async function bootstrap() {
+  // IMPORTANT: This is an async bootstrap (promise-based). Do NOT use `done()`.
   require('dotenv').config();
 
-  setInterval(
-    () => sails.helpers.runJob('DailyFollowupJob'),
-    24 * 60 * 60 * 1000
-  );
+  // Ensure we don't create multiple intervals in case of hot reload / multiple lifts.
+  if (!global.__dailyFollowupInterval) {
+    global.__dailyFollowupInterval = setInterval(
+      () => sails.helpers.runJob('DailyFollowupJob'),
+      24 * 60 * 60 * 1000
+    );
+  }
 
   if (sails.config.seed && hasSeedInfo()) {
-    async.series([doSeed], done);
-    createFirstUserLogin();
-    createIndices();  
-    assignPermissionToRoles();
-    assignPermissionToFirstAdmin();
+    // Run seeding first (if configured)
+    await new Promise((resolve, reject) => {
+      async.series([doSeed], (err) => (err ? reject(err) : resolve()));
+    });
 
+    // Run remaining bootstrap tasks in sequence to keep logs predictable
+    await createFirstUserLogin();
+    await createIndices();
+    await assignPermissionToRoles();
+    await assignPermissionToFirstAdmin();
   }
-  return done();
 };
